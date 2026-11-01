@@ -1,4 +1,4 @@
-FILE := CV_Sylvain-Doignon
+FILE := CV_Syl-Doignon
 PDF := $(FILE).pdf
 THUMB := $(FILE).thumbnail.png
 
@@ -9,7 +9,7 @@ DOCKER_IMAGE_NAME := latex
 all: build
 
 build: $(FILE).tex
-	docker run --rm -i -v "$(PWD)":/data latex pdflatex $(FILE).tex
+	docker run --rm -i -v "$(PWD)":/data latex xelatex $(FILE).tex
 
 clean:
 	rm -f $(FILE).{log,out,aux}
