@@ -3,8 +3,8 @@ include .config.inc.pug
 mixin mkMenu(entries, current)
   each entry in entries
     - let addClass = (entry.title === title) ? "active" : null
-    a(href=entry.href, title=entry.title)
-      li(class=addClass)
+    li(class=addClass)
+      a(href=entry.href, title=entry.title)
         i.fa(class=entry.icon)
         |
         |
@@ -81,7 +81,7 @@ mixin project(date, title, link, pic, tags, id, details, imgLink)
         img(src=pic, alt=title)
 
 
-html
+html(lang="en")
   block vars
   head
     meta(charset='UTF-8')

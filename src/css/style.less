@@ -76,21 +76,21 @@ header {
       padding: 0;
       max-width: 600px;
       width: 100%;
-      a, a:visited {
-        color: white;
-        display: inline-flex;
-        text-decoration: none;
-        li {
-          display: inline;
-          border: solid 1px white;
-          padding: 10px;
-          min-width: 11em;
-          box-sizing: border-box;
-          text-align: center;
-          &.active {
-            background: #ea5833e6;
-          }
+      list-style: none;
+      li {
+        border: solid 1px white;
+        min-width: 11em;
+        box-sizing: border-box;
+        text-align: center;
+        &.active {
+          background: #ea5833e6;
         }
+      }
+      a, a:visited {
+        display: block;
+        padding: 10px;
+        color: white;
+        text-decoration: none;
       }
     }
 }
@@ -291,12 +291,8 @@ footer {
   header #nav {
     flex-direction: column;
     align-items: stretch;
-    a {
-        margin: 15px 40px 0;
-        li {
-          width: 100%;
-          text-align: center;
-        }
+    li {
+      margin: 15px 40px 0;
     }
 }
   h1 {
