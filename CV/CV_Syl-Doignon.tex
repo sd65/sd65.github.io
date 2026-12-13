@@ -1,0 +1,120 @@
+% Declaration for moderncv package
+\documentclass[10pt,a4paper,sans]{moderncv}
+
+\moderncvstyle{banking}
+\moderncvcolor{red}
+
+% Used to change the Page Color
+\usepackage{pagecolor}
+% Character encoding
+\usepackage[utf8]{inputenc}
+% Date for "Updated On"
+\usepackage{datetime}
+% Custom Date Format
+\newdateformat{mydateformat}{\monthname\ \THEYEAR}
+
+% Adjust the page margins
+\usepackage[scale=0.95,top=.75cm,bottom=0cm]{geometry}
+
+% Personal Info
+\firstname{Syl}
+\familyname{Doignon}
+\title{DevSecOps Lead \& Technology Enthusiast}
+\photo[60pt][.5pt]{me.jpg}
+\address{London}
+%\extrainfo{\textit{Updated on \mydateformat\today}}
+\mobile{+44 7518 533 432}
+\email{sylvain@doignon.fr}
+%\homepage{sylvain.doignon.fr}
+\social[linkedin]{sylvain-doignon}
+%\social[github]{sd65}
+
+% No automatic page numbering
+\nopagenumbers{}
+
+% Custom Header theme to add Picture in the Banking Theme
+\input{./customHead.inc.tex}
+
+% Tighter space before section headings (banking style uses 2.5ex)
+\makeatletter
+\RenewDocumentCommand{\section}{sm}{%
+  \par\addvspace{1.75ex}%
+  \phantomsection{}% reset the anchor for hyperrefs
+  \addcontentsline{toc}{section}{#2}%
+  \if@left\else\if@fullrules\else\if@mixedrules\else%
+    \sectionrule\fi\fi\fi%
+  \strut\sectionstyle{#2}%
+  \if@fullrules%
+    \sectionrule%
+  \else\if@mixedrules%
+    \sectionrule%
+  \else\if@right\else%
+    \sectionrule\fi\fi\fi%
+  \par\nobreak\addvspace{1ex}\@afterheading}
+\makeatother
+
+\begin{document}
+
+% Change the Page Color
+\definecolor{splashedwhite}{rgb}{.99, .99, .99}
+\pagecolor{splashedwhite}
+
+% Draw the modernCV Header
+\makecvtitle
+\par\vspace*{-16pt}%
+
+\cvitem{Summary}{ DevSecOps Lead with 10+ years of experience delivering secure, scalable infrastructure and developer platforms, with full ownership of delivery, reliability, monitoring, and alerting. Strong background in PCI-DSS compliance. Experienced in leading small teams and working across international teams and external partners. Provides cross-team technical leadership, guiding application architecture, technology choices and engineering practices.}
+
+
+\section{Experience}
+  \cventry{2022 - Present}{DevSecOps Lead}{American Express GBT}{Remote / London}{Amex GBT One}{%
+    \begin{itemize}%
+    \item Owned the infrastructure and security roadmap, production reliability, AWS operations and PCI-DSS compliance.
+    \item Led AI adoption across the team, from tool setup and practical guidance to integration into day-to-day engineering workflows.
+    \item Managed an international DevSecOps team of up to four engineers, owning recruitment, performance reviews and individual development.
+    \item Scaled infrastructure and tooling to support product growth from startup scale to a 50 person team.
+    \item Designed and implemented innovative security tools and automation solutions.
+    \end{itemize}
+  }
+  \cventry{2017 - 2022}{DevSecOps Engineer}{KDS}{Remote / Paris / London}{Neo1}{%
+    \begin{itemize}%
+    \item Created an AWS native, secure and scalable infrastructure for a new PCI-DSS compliant SaaS SME spend-management app. 
+    \item Migrated source code, CI/CD pipelines and development workflows from GitLab to GitHub.
+    \end{itemize}
+  }
+  \cventry{2014 - 2017}{DevOps Engineer}{Société Générale}{Paris / Luxembourg}{Apprenticeship, Corporate \& Investment Banking}{%
+    \begin{itemize}%
+    \item Administered Linux systems and automated user account management, VM provisioning, and log ingestion for performance and reliability. 
+    \item Developed APIs \& Web apps as a full-stack developer to help expose those tools internally.
+    \end{itemize}
+  }
+
+\section{Education}
+  \cventry{2014 - 2017}{Master degree in Computer Sciences \& Engineering}{University of Technology of Compiègne (UTC), part of Sorbonne Universités}{Compiègne}{}{Infrastructure \& Systems specialization}
+  \cventry{2012 - 2014}{Technical degree (DUT) in System \& Network Services}{University of Bordeaux Montaigne}{Bordeaux}{}{Graduation with honors}
+
+
+\section{Skills}
+  \cvitem{Cloud \& DevOps}{Extensive Hands-On AWS; Compute, Storage, IAM, Networking, CDN, Serverless, Database, Monitoring \& Alerting (CloudWatch \& ELK); Infrastructure as Code; CI/CD (GitHub, GitLab); Linux, Docker, Git, Shell Scripting; Developer Tooling \& Support Scripts; Microservices architecture; Technical \& Compliance Documentation.}
+  \cvitem{Development}{Python, JavaScript, Go, AWK.}
+  \cvitem{AI \& Developer Productivity}{Amazon Bedrock, Claude Code, AI-assisted development, workflow automation.}
+  \cvitem{Web}{In-depth knowledge of web technologies across all layers, from user interaction to servers, including HTTP, browser-server architecture, web stacks, API design, RESTful services, and protocol-level behavior (TCP/IP, DNS, SSL/TLS).}
+  \cvitem{Security}{Designed secure systems with PCI-DSS requirements built into the architecture. Took ownership of access controls, encryption standards, network segmentation, and vulnerability management. Automated compliance checks and built internal tools to streamline audits. Tools like Prisma Cloud and Wiz supported a broader, hands-on security strategy.}
+
+
+\section{Personal Skills}
+  \cvitem{Continuous Learner}{Explores emerging technologies through hands-on experimentation.}
+  \cvitem{IT News}{For 20 years, I've kept up-to-date with industry trends by reading my curated RSS feed every day.}
+  \cvitem{Solution-oriented}{I thrive on finding practical solutions to a wide range of problems, both IT-related and beyond.}
+
+\section{Languages}
+  \cvitemwithcomment{English}{Full professional proficiency. Lived and worked in the UK for several years.}{\textbf{TOEIC 970/990}}
+  \cvitemwithcomment{French}{Native Language.}{}
+
+\section{Miscellaneous}
+  \cvitem{Hobbies}{Engineering, World Economics, UK culture, Hardware, Smart Home, Gardening. Family IT support: yes, Mom, I'll fix it again.}
+  \cvitem{Sports}{Rock climbing and biking with my dog.}
+
+\center\scriptsize{\textit{Updated on \mydateformat\today, proudly created with \LaTeX{}}}
+
+\end{document}

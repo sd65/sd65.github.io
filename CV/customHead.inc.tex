@@ -1,0 +1,77 @@
+% You don't want to look at this. I'm not so proud about some fixed *space hacks.
+
+\makeatletter
+\@ifpackageloaded{moderncvstylebanking}{%
+  \renewcommand*{\makehead}{%
+    \@initializelength{\makecvheadnamewidth}% optional makecvheadname width to force a certain width (if set/remains to 0pt, the width is calculated automatically)
+    \recomputecvlengths%
+    % optional detailed information (pre-rendering)
+    \@initializebox{\makecvheaddetailsbox}%
+    \if@details%
+      \def\phonesdetails{}%
+      \collectionloop{phones}{% the key holds the phone type (=symbol command prefix), the item holds the number
+        \protected@edef\phonesdetails{\phonesdetails\protect\makenewline\csname\collectionloopkey phonesymbol\endcsname\collectionloopitem}}%
+      \def\socialsdetails{}%
+      \collectionloop{socials}{% the key holds the social type (=symbol command prefix), the item holds the link
+        \protected@edef\socialsdetails{\socialsdetails\protect\makenewline\csname\collectionloopkey socialsymbol\endcsname\collectionloopitem}}%
+      \savebox{\makecvheaddetailsbox}{%
+        \addressfont\color{color2}%
+        \if@left\begin{tabular}[b]{@{}r@{}}\fi%
+        \if@right\begin{tabular}[b]{@{}l@{}}\fi%
+          \ifthenelse{\isundefined{\@extrainfo}}{}{\makenewline\@extrainfo}%
+          \ifthenelse{\isundefined{\@addressstreet}}{}{\makenewline\addresssymbol\@addressstreet%
+            \ifthenelse{\equal{\@addresscity}{}}{}{\makenewline\@addresscity}% if \addresstreet is defined, \addresscity and addresscountry will always be defined but could be empty
+            \ifthenelse{\equal{\@addresscountry}{}}{}{\makenewline\@addresscountry}}%
+          \phonesdetails% needs to be pre-rendered as loops and tabulars seem to conflict
+          \ifthenelse{\isundefined{\@email}}{}{\makenewline\emailsymbol\emaillink{\@email}}%
+          \ifthenelse{\isundefined{\@homepage}}{}{\makenewline\homepagesymbol\httplink{\@homepage}}%
+          \socialsdetails% needs to be pre-rendered as loops and tabulars seem to conflict
+        \end{tabular}
+      }\fi%
+    % optional photo (pre-rendering)
+    \@initializebox{\makecvheadpicturebox}%
+    \savebox{\makecvheadpicturebox}{%
+      \ifthenelse{\isundefined{\@photo}}%
+        {}%
+        {%
+          \if@left%
+            \hspace*{\separatorcolumnwidth}\fi%
+          \hspace*{-4pt}%
+          \color{color1}%
+          \setlength{\fboxrule}{\@photoframewidth}%
+          \ifdim\@photoframewidth=0pt%
+            \setlength{\fboxsep}{0pt}\fi%
+          \framebox{\includegraphics[width=\@photowidth]{\@photo}}}%
+          \if@right%
+            \hspace*{\separatorcolumnwidth}\fi}%
+    % name and title (pre-rendering)
+    \@initializelength{\makecvheaddetailswidth}\settowidth{\makecvheaddetailswidth}{\usebox{\makecvheaddetailsbox}}%
+    \@initializelength{\makecvheadpicturewidth}\settowidth{\makecvheadpicturewidth}{\usebox{\makecvheadpicturebox}}%
+    \ifthenelse{\lengthtest{\makecvheadnamewidth=0pt}}% check for dummy value (equivalent to \ifdim\makecvheadnamewidth=0pt)
+      {\setlength{\makecvheadnamewidth}{\textwidth-\makecvheaddetailswidth-\makecvheadpicturewidth}}%
+      {}%
+    \@initializebox{\makecvheadnamebox}%
+    \savebox{\makecvheadnamebox}{%
+      \hspace*{-75pt}%
+      \begin{minipage}[t]{\makecvheadnamewidth}%
+        \vspace{-50pt}
+        \Huge\upshape\textbf{\textcolor{black}{\@firstname\ \@lastname}}%
+        \vspace{-25pt}
+        \ifthenelse{\equal{\@title}{}}{}{
+          \\[1.2em]\Large\upshape\textcolor{color1}{\@title}%
+        }%
+      \end{minipage}}%
+    % rendering
+      \usebox{\makecvheadpicturebox}%
+      \hfill%
+      \usebox{\makecvheadnamebox}%
+      \hfill%
+      \llap{\raisebox{21pt}{\usebox{\makecvheaddetailsbox}}}% \llap is used to suppress the width of the box, allowing overlap if the value of makecvheadnamewidth is forced
+    % optional quote
+    \ifthenelse{\isundefined{\@quote}}%
+      {}%
+      {{\centering\begin{minipage}{\quotewidth}\centering\quotestyle{\@quote}\end{minipage}\\[2.5em]}}%
+    \par% to avoid weird spacing bug at the first section if no blank line is left after \makecvhead
+  }
+}{}
+\makeatother
