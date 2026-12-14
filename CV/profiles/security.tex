@@ -1,0 +1,79 @@
+% Security variant: local draft, not published
+\documentclass[10pt,a4paper,sans]{moderncv}
+
+\moderncvstyle{banking}
+\moderncvcolor{red}
+
+\usepackage{pagecolor}
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.95,top=.75cm,bottom=0cm]{geometry}
+
+\firstname{Sylvain}
+\familyname{Doignon}
+\title{DevSecOps Lead, Security Architecture \& Cloud Infrastructure}
+\photo[60pt][.5pt]{../me.jpg}
+\address{London}
+\mobile{+44 7518 533 432}
+\email{sylvain@doignon.fr}
+\social[linkedin]{sylvain-doignon}
+
+\nopagenumbers{}
+
+\input{../template/customHead.inc.tex}
+
+\makeatletter
+\RenewDocumentCommand{\section}{sm}{%
+  \par\addvspace{1.75ex}%
+  \phantomsection{}%
+  \addcontentsline{toc}{section}{#2}%
+  \if@left\else\if@fullrules\else\if@mixedrules\else%
+    \sectionrule\fi\fi\fi%
+  \strut\sectionstyle{#2}%
+  \if@fullrules%
+    \sectionrule%
+  \else\if@mixedrules%
+    \sectionrule%
+  \else\if@right\else%
+    \sectionrule\fi\fi\fi%
+  \par\nobreak\addvspace{1ex}\@afterheading}
+\makeatother
+
+\begin{document}
+
+\linespread{1.15}
+\definecolor{splashedwhite}{rgb}{.99, .99, .99}
+\pagecolor{splashedwhite}
+
+\makecvtitle
+\par\vspace*{-16pt}%
+
+\cvitem{Profile}{DevSecOps Lead with security responsibilities since 2017 and an infrastructure engineering background dating to 2014. I lead security priorities and architecture reviews for an AWS-based SaaS product, working across engineering, security and compliance. My experience spans incident response, PCI-DSS and hands-on security engineering, with technical influence beyond my direct team.}
+
+\newcommand{\experiencesectiontitle}{Professional Experience}
+\newcommand{\amexscope}{Lead security and infrastructure for the product's AWS environment. Line manager of a DevSecOps team of up to four engineers (recruitment, performance reviews, individual development), with technical influence across about 50 people in other teams. Coordinate security, compliance and product stakeholders on new tools, the roadmap and their impact.\par}
+\newcommand{\amexbullets}{%
+    \item Own the infrastructure and security roadmap, production reliability, AWS operations and PCI-DSS compliance for the product. Set security priorities for the DevSecOps team, including annual penetration tests.
+    \item Technical lead for security incident responses: impact assessment, resolution and corrective actions.
+    \item Lead end-to-end PCI-DSS and cloud audit work for the product: preparation, coordination and responses for the unannounced group-wide internal cloud audit, run by an external audit firm, and for PCI-DSS audits.
+    \item Run vulnerability management for the product under internal SLAs (critical immediately, high within 15 days, medium within 3 months); critical findings are fixed the same day and high findings within a few days. Integrate fixes into developers' base images. Own the team's final security check on pull requests for the product; Snyk blocks a pull request when it flags an issue.
+    \item Technical contact for integrating about twenty partners: IP allowlisting, mTLS for the most critical integrations, PGP and OpenID Connect.
+    \item Migrated GitHub Actions runners from an EC2 Auto Scaling group to on-demand ECS capacity (Fargate, and ECS Managed Instances where Docker is required) in one week. Ephemeral runners, one job per runner, dedicated IAM roles. Monthly cost halved, measured before and after across the product's GitHub runners.
+    \item Review the architecture and security of new features. Examples: target architecture and checklist for migrating about 50 CloudFormation stacks to AWS CDK with CDK Blocks (a first for the team; implementation is done by other engineers); backend allowlist for prompt inputs and outputs on an AI-based budget estimation feature, now in production.
+  }
+\input{../content/experience.tex}
+
+\section{Skills}
+  {\small
+  \cvitem{Security}{PCI-DSS; cloud security operations and incident response; identity and access (AWS IAM, SSO); architecture reviews; design review of AI features, including prompt and output constraints; vulnerability management; Snyk; mTLS, OpenID Connect.}
+  \cvitem{Cloud \& DevOps}{AWS (ECS, Fargate, IAM, networking, serverless, monitoring); Infrastructure as Code (CloudFormation, AWS CDK); CI/CD (GitHub Actions, GitLab); Linux, Docker, Git, shell scripting; Python, JavaScript; Amazon Bedrock; AI-assisted development.}
+  }
+
+\section{Education}
+  \cventry{2014 - 2017}{Master's degree, Computer Science \& Engineering}{University of Technology of Compi\`egne (UTC), Sorbonne Universit\'es}{Compi\`egne}{Infrastructure \& Systems specialisation}{}
+  \cventry{2012 - 2014}{Technical degree (DUT), Systems \& Network Services}{University of Bordeaux Montaigne}{Bordeaux}{with honours}{}
+
+\section{Languages}
+  \cvitemwithcomment{English}{Full professional proficiency. Lived and worked in the UK for several years.}{\textbf{TOEIC 970/990}}
+  \cvitem{French}{Native language.}
+
+\end{document}
