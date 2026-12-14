@@ -8,8 +8,8 @@ This is my resume. To download or view it click on the thumbnail below:
 
 ## About
 
-My resume is build on top on LateX and moderncv. This repo distributes a copy of moderncv in the homonymous folder.
-I've modified the "banking" style header to fit my tastes in the `customHead.inc.tex` file.
+My resume is build on top on LateX and moderncv. moderncv is not copied in this repo: the Docker image installs it (`texlive-latex-extra`).
+I've modified the "banking" style header to fit my tastes in the `template/customHead.inc.tex` file.
 
 ## Why LateX?
 
