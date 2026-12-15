@@ -8,9 +8,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage[scale=0.95,top=.75cm,bottom=0cm]{geometry}
 
-\firstname{Sylvain}
+\firstname{Syl}
 \familyname{Doignon}
-\title{DevSecOps Lead, Security Architecture \& Cloud Infrastructure}
+\title{DevSecOps Manager, Security Architecture \& Cloud Infrastructure}
 \photo[60pt][.5pt]{../me.jpg}
 \address{London}
 \mobile{+44 7518 533 432}
@@ -47,25 +47,42 @@
 \makecvtitle
 \par\vspace*{-16pt}%
 
-\cvitem{Profile}{DevSecOps Lead with security responsibilities since 2017 and an infrastructure engineering background dating to 2014. I lead security priorities and architecture reviews for an AWS-based SaaS product, working across engineering, security and compliance. My experience spans incident response, PCI-DSS and hands-on security engineering, with technical influence beyond my direct team.}
+\cvitem{Profile}{DevSecOps Manager with security responsibilities since 2017 and a professional background in infrastructure engineering dating to 2014. I lead security and infrastructure for an AWS-based SaaS product, working across engineering, security and compliance. My work also covers cloud security architecture, web application security, and identity and access. My experience spans incident response, PCI-DSS and hands-on security engineering, with technical influence beyond my direct team.}
 
 \newcommand{\experiencesectiontitle}{Professional Experience}
 \newcommand{\amexscope}{Lead security and infrastructure for the product's AWS environment. Line manager of a DevSecOps team of up to four engineers (recruitment, performance reviews, individual development), with technical influence across about 50 people in other teams. Coordinate security, compliance and product stakeholders on new tools, the roadmap and their impact.\par}
 \newcommand{\amexbullets}{%
-    \item Own the infrastructure and security roadmap, production reliability, AWS operations and PCI-DSS compliance for the product. Set security priorities for the DevSecOps team, including annual penetration tests.
-    \item Technical lead for security incident responses: impact assessment, resolution and corrective actions.
-    \item Lead end-to-end PCI-DSS and cloud audit work for the product: preparation, coordination and responses for the unannounced group-wide internal cloud audit, run by an external audit firm, and for PCI-DSS audits.
-    \item Run vulnerability management for the product under internal SLAs (critical immediately, high within 15 days, medium within 3 months); critical findings are fixed the same day and high findings within a few days. Integrate fixes into developers' base images. Own the team's final security check on pull requests for the product; Snyk blocks a pull request when it flags an issue.
-    \item Technical contact for integrating about twenty partners: IP allowlisting, mTLS for the most critical integrations, PGP and OpenID Connect.
-    \item Migrated GitHub Actions runners from an EC2 Auto Scaling group to on-demand ECS capacity (Fargate, and ECS Managed Instances where Docker is required) in one week. Ephemeral runners, one job per runner, dedicated IAM roles. Monthly cost halved, measured before and after across the product's GitHub runners.
-    \item Review the architecture and security of new features. Examples: target architecture and checklist for migrating about 50 CloudFormation stacks to AWS CDK with CDK Blocks (a first for the team; implementation is done by other engineers); backend allowlist for prompt inputs and outputs on an AI-based budget estimation feature, now in production.
+    \item Own the infrastructure and security roadmap, production reliability and AWS operations.
+    \item Lead the technical response to security incidents: impact assessment, resolution and corrective actions.
+    \item Lead PCI-DSS and cloud audit work for the product end to end: preparation, coordination, daily meetings with the external audit firm, responses and closure. Coordinate quarterly penetration tests.
+    \item Run vulnerability management: fix findings within the internal SLA, communicate security priorities and vulnerabilities to developers, and set up automated pull request checks and continuous scanning.
+    \item Technical contact for integrating about twenty partners: IP allowlisting, mTLS, PGP, OpenID Connect, SFTP, webhooks, etc.
+    \item Migrated GitHub Actions runners from EC2 Auto Scaling to on-demand ECS Fargate in one week. Ephemeral runners, ARM, dedicated IAM roles. Monthly cost halved.
+    \item Review the architecture and security of new features and platform changes with engineering teams: design review of an AI-based budget estimation feature in production with input allowlisting and constrained outputs; migration plan for about 50 CloudFormation stacks to AWS CDK, etc.
+    \item Forward Deployed Engineer (FDE): build the engineering practice from scratch and work directly with key clients on complex problems, rapidly coding proof-of-concept solutions to clarify expectations before handing over to internal teams.
+    \item Mentor and coach technical staff across teams; lead adoption of AI, the new development cycle, new tools and processes, etc.
+  }
+\newcommand{\kdsbullets}{%
+    \begin{itemize}%
+    \item Created an AWS-native, secure and scalable infrastructure for a new PCI-DSS-compliant SaaS spend-management application for SMEs.
+    \item Migrated source code, CI/CD pipelines and development workflows from GitLab to GitHub.
+    \end{itemize}%
+  }
+\newcommand{\sgbullets}{%
+    \begin{itemize}%
+    \item Managed Linux systems and automated user account management, VM provisioning, and log ingestion for performance, reliability and security.
+    \item Developed APIs \& Web apps as a full-stack developer to help expose those tools internally.
+    \end{itemize}%
   }
 \input{../content/experience.tex}
 
 \section{Skills}
   {\small
-  \cvitem{Security}{PCI-DSS; cloud security operations and incident response; identity and access (AWS IAM, SSO); architecture reviews; design review of AI features, including prompt and output constraints; vulnerability management; Snyk; mTLS, OpenID Connect.}
-  \cvitem{Cloud \& DevOps}{AWS (ECS, Fargate, IAM, networking, serverless, monitoring); Infrastructure as Code (CloudFormation, AWS CDK); CI/CD (GitHub Actions, GitLab); Linux, Docker, Git, shell scripting; Python, JavaScript; Amazon Bedrock; AI-assisted development.}
+  \cvitem{Technology watch}{daily RSS monitoring across IT and security for 20 years; hands-on testing of new tools and technologies.}
+  \cvitem{Security}{PCI-DSS; incident response; cloud threat detection (CloudTrail, GuardDuty, Security Hub, Wiz); monitoring and alerting; identity and access (AWS IAM, SSO); encryption and secrets management (AWS KMS, Secrets Manager); vulnerability management (Amazon Inspector, Snyk); network and DNS security (WAF, Route 53 Resolver DNS Firewall); secure integrations (mTLS, PGP, SFTP); web security (security headers including CSP, HSTS, etc.; iframe sandboxing); AI security (Amazon Bedrock, guardrails, monitoring).}
+  \cvitem{Infrastructure \& Delivery}{AWS (ECS, Fargate, EC2 Auto Scaling, IAM, networking, Lambda, DynamoDB, serverless, monitoring); Infrastructure as Code (CloudFormation, AWS CDK); CI/CD (GitHub Actions, GitLab); Linux administration, log ingestion, Docker, Git, shell scripting; AI-assisted development: experimenting with several models and workflows, professionally and personally.}
+  \cvitem{Programming languages}{Python, JavaScript.}
+  \cvitem{Web/API}{full-stack engineering across all layers, from user-facing interaction down to backend services, HTTP and REST APIs.}
   }
 
 \section{Education}
