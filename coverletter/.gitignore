@@ -1,0 +1,9 @@
+# Cover letters are private. Keep them out of the public site repository.
+letters/
+
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.pdf
+.DS_Store

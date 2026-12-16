@@ -1,0 +1,94 @@
+% Cover letter template.
+% Create a private copy with: make new NAME=company
+% The generated letters/ directory is ignored by git.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{pagecolor}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontawesome5}
+
+\setmainfont{lmsans10-regular.otf}[
+  BoldFont=lmsans10-bold.otf,
+  ItalicFont=lmsans10-oblique.otf,
+  BoldItalicFont=lmsans10-boldoblique.otf
+]
+\setstretch{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\pagestyle{empty}
+
+\definecolor{accent}{HTML}{F23333}
+\definecolor{textgrey}{HTML}{737373}
+\definecolor{splashedwhite}{rgb}{.99,.99,.99}
+
+% --- Sender -----------------------------------------------------------------
+\newcommand{\cvname}{Your Name}
+\newcommand{\cvtitle}{Your Title}
+\newcommand{\cvlocation}{City, Country}
+\newcommand{\cvphone}{+00 0000 000000}
+\newcommand{\cvemail}{you@example.com}
+\newcommand{\cvwebsite}{example.com}
+
+% --- Recipient --------------------------------------------------------------
+\newcommand{\recipient}{Hiring Team}
+\newcommand{\role}{Role}
+\newcommand{\letterdate}{\today}
+\newcommand{\salutation}{Dear \recipient,}
+\newcommand{\subject}{Application for \role}
+
+% Optional header for a second page: \newpage\continuationheader
+\newcommand{\continuationheader}{%
+  {\small\color{textgrey}\cvname \hfill \subject}\\[0.25em]
+  {\color{accent}\rule{\textwidth}{0.6pt}}
+  \vspace{1.0em}%
+}
+
+\hypersetup{
+  pdftitle={\subject},
+  pdfauthor={\cvname},
+  pdfsubject={\subject}
+}
+
+\begin{document}
+\pagecolor{splashedwhite}
+
+\begin{minipage}[t]{0.63\textwidth}
+  {\Huge\bfseries\color{black}\cvname}\\[0.35em]
+  {\fontsize{12}{14}\selectfont\color{accent}\cvtitle}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.35\textwidth}
+  \raggedleft\small\color{textgrey}
+  \cvlocation\\
+  \faPhone*\enspace \cvphone\\
+  \faEnvelope\enspace \href{mailto:\cvemail}{\cvemail}\\
+  \faGlobe\enspace \href{https://\cvwebsite}{https://\cvwebsite}
+\end{minipage}
+
+\vspace{0.9em}
+{\color{accent}\rule{\textwidth}{1.1pt}}
+
+\vspace{1.4em}
+\noindent{\large\bfseries\subject}\hfill{\letterdate}\par
+
+\vspace{0.8em}
+\salutation
+
+\vspace{1.0em}
+This is a placeholder paragraph. Replace it with the opening of your letter.
+
+The second paragraph should give one or two concrete examples that show how your experience matches the role. Keep the letter focused and avoid repeating the CV.
+
+The final paragraph should explain why this organisation and this role, then close with a simple request for a conversation.
+
+Sincerely,
+\vspace{2.2em}
+
+\cvname
+
+\end{document}
